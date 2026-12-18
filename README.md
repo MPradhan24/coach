@@ -1,6 +1,6 @@
 # Coach: workout & food PWA
 
-A personal coaching app: a 12-week fat-loss plan, a 4-day dumbbell/band program with guide photos, auto-progression, food and protein tracking, craving help, and streaks. Plain HTML/CSS/JS with no build step. All data stays on the phone.
+A personal coaching app: a 12-week fat-loss plan, a 6-workout dumbbell/band program (5–6 days a week) with guide photos, auto-progression, food and protein tracking, craving help, and streaks. Plain HTML/CSS/JS with no build step. All data stays on the phone.
 
 ## Try it on your laptop
 

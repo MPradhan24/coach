@@ -20,6 +20,16 @@ let state;
 try { state = { ...DEFAULTS(), ...JSON.parse(localStorage.getItem(KEY) || '{}') }; }
 catch { state = DEFAULTS(); }
 
+// One-time move from the old 4-day week to 6 lifting days + 1 rest day.
+// Days can still be changed under More afterwards.
+if (state.profile && !state.profile.sixDay) {
+  const p = state.profile;
+  if (!(p.restDay >= 0)) p.restDay = 0;
+  p.trainDays = [0, 1, 2, 3, 4, 5, 6].filter((d) => d !== p.restDay);
+  p.sixDay = true;
+  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* retried on next launch */ }
+}
+
 export const getState = () => state;
 export function save() {
   try { localStorage.setItem(KEY, JSON.stringify(state)); }

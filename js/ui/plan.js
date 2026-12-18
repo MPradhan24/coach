@@ -16,7 +16,7 @@ export function render() {
   const days = s.profile.trainDays.map((d) => DAY_NAMES[d]);
   return `
   <h1>Workouts</h1>
-  <p class="muted">Upper/Lower split, 4× a week (${days.join(' · ')}). Workouts go in order. If you miss a day, just do the next one in line.</p>
+  <p class="muted">Six workouts in rotation, ${days.length}× a week (${days.join(' · ')}). Workouts go in order. If you miss a day, just do the next one in line.</p>
 
   ${ROTATION.map((id) => {
     const w = WORKOUTS[id];

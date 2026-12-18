@@ -4,7 +4,7 @@ import { today, DAY_NAMES, esc, round } from '../lib/util.js';
 import { formData, toast } from './common.js';
 
 let step = 'form';
-let draft = { trainDays: [1, 2, 4, 5], restDay: 0 };
+let draft = { trainDays: [1, 2, 3, 4, 5, 6], restDay: 0, sixDay: true };
 
 export function render() {
   return step === 'form' ? form() : plan();
@@ -34,7 +34,7 @@ function form() {
       <small>Not sure? Use your weight minus 10%. We can change it later.</small></div>
     <div class="field"><label for="activity">Outside of workouts, your day is…</label><select id="activity" name="activity">
       ${ACTIVITY.map((a) => `<option value="${a.id}" ${+d.activity === a.id ? 'selected' : ''}>${a.label}</option>`).join('')}</select></div>
-    <div class="field"><label>Lifting days (pick 4)</label><div class="chips">${dayChips('trainDays', true)}</div></div>
+    <div class="field"><label>Lifting days (5–6 is the plan)</label><div class="chips">${dayChips('trainDays', true)}</div></div>
     <div class="field"><label>Full rest day</label><div class="chips">${dayChips('restDay', false)}</div>
       <small>Other days are light "active recovery" days: a walk or some skipping.</small></div>
     <div class="grid2">
@@ -72,7 +72,7 @@ function plan() {
   </div>
   <div class="card">
     <h2>Training</h2>
-    <p><b>${days}</b>: Upper A → Lower A → Upper B → Lower B, ~45 min each.</p>
+    <p><b>${days}</b>: Upper A → Lower A → Upper B → Lower B → Shoulders + Arms → Full Body Light, 35–45 min each.</p>
     <p class="muted">Dumbbells, bench, bands, pull-up bar and skipping rope. Every exercise has photos, form cues and an auto-progression that tells you when to go heavier.</p>
     <p class="muted"><b>Week 7 is a recharge week:</b> eat at maintenance, train lighter. This is what gets you past the 1-month wall.</p>
   </div>

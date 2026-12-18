@@ -1,7 +1,8 @@
-// 4-day Upper/Lower program. reps = [low, high] range for double progression.
+// 6-workout rotation: Upper/Lower twice, then two lighter days. Train 5-6 days a week.
+// reps = [low, high] range for double progression.
 // For time exercises reps are seconds.
 
-export const ROTATION = ['UA', 'LA', 'UB', 'LB'];
+export const ROTATION = ['UA', 'LA', 'UB', 'LB', 'SA', 'FB'];
 
 export const WARMUPS = {
   upper: [
@@ -99,6 +100,36 @@ export const WORKOUTS = {
     finisher: {
       name: 'Thruster + skip circuit', note: 'The fat-burner. Light dumbbells (4–6 kg), move fast.',
       rounds: 4, steps: [{ ex: 'thruster', label: 'DB thrusters', sec: 40 }, { label: 'Rest', sec: 20 }, { ex: 'skipping', label: 'Skip!', sec: 40 }, { label: 'Rest', sec: 20 }],
+    },
+  },
+  // The two lighter days: small muscles and easy full-body work, so 6 days stays recoverable.
+  SA: {
+    name: 'Shoulders + Arms', focus: 'Lighter day — side and rear delts, arms, core', zone: 'upper', mins: 35,
+    main: [
+      { ex: 'lat_raise', sets: 3, reps: [12, 15] },
+      { ex: 'reverse_fly', sets: 3, reps: [12, 15] },
+      { ex: 'hammer_curl', sets: 3, reps: [10, 12] },
+      { ex: 'oh_tri', sets: 3, reps: [10, 12] },
+      { ex: 'dead_bug', sets: 3, reps: [8, 12] },
+      { ex: 'side_plank', sets: 2, reps: [20, 40] },
+    ],
+    finisher: {
+      name: 'Posture reset', note: 'Easy pace. Finish feeling taller, not tired.',
+      rounds: 3, steps: [{ ex: 'band_pull_apart', label: 'Band pull-aparts', sec: 30 }, { label: 'Rest', sec: 30 }],
+    },
+  },
+  FB: {
+    name: 'Full Body Light', focus: 'Lighter day — a bit of everything, stop 3 reps before failure', zone: 'lower', mins: 35,
+    main: [
+      { ex: 'goblet', sets: 2, reps: [10, 12] },
+      { ex: 'pushup', sets: 3, reps: [8, 15] },
+      { ex: 'db_row', sets: 2, reps: [10, 12] },
+      { ex: 'glute_bridge', sets: 2, reps: [12, 15] },
+      { ex: 'face_pull', sets: 2, reps: [12, 15] },
+    ],
+    finisher: {
+      name: 'Dance or skip', note: 'Put on three songs you love. Dancing counts fully.',
+      rounds: 3, steps: [{ ex: 'skipping', label: 'Dance or skip!', sec: 120 }, { label: 'Rest', sec: 30 }],
     },
   },
 };

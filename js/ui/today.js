@@ -182,7 +182,7 @@ function weekSheet() {
           <button type="button" class="dot ${k === 'rest' ? 'rest' : ''}" style="background:none;padding:0;min-height:0;min-width:0;color:inherit;${past ? 'opacity:.4' : ''}" data-act="wk-cycle" data-mon="${m}" data-i="${i}" ${past ? 'disabled' : ''} aria-label="${DAY_NAMES[(i + 1) % 7]} ${k}">${KIND_SYM[k]}</button></div>`;
       }).join('')}</div>`;
   };
-  openSheet('Change your days', `<p class="muted">Tap a day to switch it: 💪 lift → 🚶 walk → 😴 rest. Aim for 4 lifting days a week. Travelling? Make those days 😴 and move the lifts to other days. Rest days never break your streak.</p>
+  openSheet('Change your days', `<p class="muted">Tap a day to switch it: 💪 lift → 🚶 walk → 😴 rest. Aim for 5–6 lifting days and 1 rest day a week. Travelling? Make those days 😴 and move the lifts to other days. Rest days never break your streak.</p>
     ${block(mon, 'This week')}${block(addDays(mon, 7), 'Next week')}
     <button class="btn btn-ghost btn-block mt" data-act="wk-reset">Back to my usual days</button>`);
 }
